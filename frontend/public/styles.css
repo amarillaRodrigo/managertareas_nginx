@@ -1,0 +1,183 @@
+/* Minimalist theme using palette:
+   #37353E (dark), #44444E (muted), #715A5A (accent), #D3DAD9 (light background)
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root{
+  --bg: #D3DAD9;
+  --bg-surface: #ffffff;
+  --text: #37353E;
+  --muted: #44444E;
+  --accent: #715A5A;
+  --radius: 10px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 36px 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(55,53,62,0.06);
+}
+
+h1 {
+  color: var(--text);
+  margin-bottom: 22px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: -0.2px;
+}
+
+#task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+#task-form input,
+#task-form select,
+#task-form button {
+  padding: 10px 12px;
+  border: 1px solid rgba(68,68,78,0.08);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text);
+}
+
+#task-form input::placeholder,
+#task-form select::placeholder {
+  color: rgba(68,68,78,0.5);
+}
+
+#task-form button {
+  background: var(--text);
+  color: var(--bg-surface);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#task-form button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+#loading {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 18px 0;
+}
+
+#loading.hidden {
+  display: none;
+}
+
+#task-list {
+  list-style: none;
+  padding: 0;
+}
+
+#task-list li {
+  background: var(--bg-surface);
+  border: 1px solid rgba(68,68,78,0.06);
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+#task-list li:hover {
+  box-shadow: 0 6px 18px rgba(55,53,62,0.06);
+  transform: translateY(-2px);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.row > div:first-child {
+  flex: 1;
+}
+
+.row strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  background: transparent;
+  border: 1px solid rgba(68,68,78,0.06);
+  color: var(--muted);
+}
+
+.actions .edit {
+  border-color: rgba(113,90,90,0.12);
+  color: var(--accent);
+}
+
+.actions .edit:hover {
+  background: rgba(113,90,90,0.06);
+}
+
+.actions .del {
+  color: #b94b4b;
+}
+
+.actions .del:hover {
+  background: rgba(185,75,75,0.06);
+}
+
+small {
+  background: var(--accent);
+  color: var(--bg-surface);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+@media (max-width: 480px){
+  .container{ padding:18px }
+  h1{ font-size:1.3rem }
+}
